@@ -1,0 +1,29 @@
+table Dim_Client
+	lineageTag: aa95a435-d539-4df0-b0ee-bec38479dd8b
+
+	column CLIENT
+		dataType: string
+		lineageTag: cc2c7c33-2b1e-4b97-a884-c73b695a4c98
+		summarizeBy: none
+		sourceColumn: CLIENT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Client = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\APPLICATION GERMANY\PROJECTS\EXCEL_FILES\PROJ1\DB.xlsx"), null, true),
+				    DB_Sheet = Source{[Item="DB",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DB_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CLIENT", type text}, {"CODE", Int64.Type}, {"PRODUCT", type text}, {"FRANCHISE", type text}, {"QUANTITY", Int64.Type}, {"TARGET", type number}, {"SALES", Int64.Type}, {"COST", type number}, {"DATE", type date}, {"PRODUCTION_STATE", type text}, {"CODE_IN_STOCK", type text}, {"CODE_TAX_EXEMPT", type text}, {"MARGIN_ADJUSTMENT", type number}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"CODE", "PRODUCT", "FRANCHISE", "QUANTITY", "TARGET", "SALES", "COST", "DATE", "PRODUCTION_STATE", "CODE_IN_STOCK", "CODE_TAX_EXEMPT", "MARGIN_ADJUSTMENT"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns"),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates", each ([CLIENT] <> null))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

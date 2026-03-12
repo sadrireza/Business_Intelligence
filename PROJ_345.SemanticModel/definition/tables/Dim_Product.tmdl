@@ -1,0 +1,70 @@
+table Dim_Product
+	lineageTag: d0c9f51a-11c1-46bb-868f-038bee9716de
+
+	column CODE
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ac1c663-cb14-40fe-874b-7b18332d13b9
+		summarizeBy: none
+		sourceColumn: CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT
+		dataType: string
+		lineageTag: 829258da-d9c3-4d95-809f-5b024a491b30
+		summarizeBy: none
+		sourceColumn: PRODUCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column FRANCHISE
+		dataType: string
+		lineageTag: 92495681-dfa7-4733-b859-1ed2bb44dec1
+		summarizeBy: none
+		sourceColumn: FRANCHISE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCTION_STATE
+		dataType: string
+		lineageTag: 36e1f7e5-2c69-4669-b590-0bbe53e76497
+		summarizeBy: none
+		sourceColumn: PRODUCTION_STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODE_IN_STOCK
+		dataType: string
+		lineageTag: fb919942-e848-45a8-9967-e939717dc3db
+		summarizeBy: none
+		sourceColumn: CODE_IN_STOCK
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODE_TAX_EXEMPT
+		dataType: string
+		lineageTag: bd071baf-7493-4eab-aa37-f288287d5bc3
+		summarizeBy: none
+		sourceColumn: CODE_TAX_EXEMPT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Product = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\APPLICATION GERMANY\PROJECTS\EXCEL_FILES\PROJ1\DB.xlsx"), null, true),
+				    DB_Sheet = Source{[Item="DB",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DB_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CLIENT", type text}, {"CODE", Int64.Type}, {"PRODUCT", type text}, {"FRANCHISE", type text}, {"QUANTITY", Int64.Type}, {"TARGET", type number}, {"SALES", Int64.Type}, {"COST", type number}, {"DATE", type date}, {"PRODUCTION_STATE", type text}, {"CODE_IN_STOCK", type text}, {"CODE_TAX_EXEMPT", type text}, {"MARGIN_ADJUSTMENT", type number}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"CLIENT", "QUANTITY", "TARGET", "SALES", "COST", "DATE", "MARGIN_ADJUSTMENT"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each ([PRODUCT] <> null)),
+				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"CODE"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

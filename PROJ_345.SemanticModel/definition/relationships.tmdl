@@ -1,0 +1,13 @@
+relationship 293f714f-2196-4485-9070-1c6ebc12651f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Sales.DATE
+	toColumn: LocalDateTable_202da3b3-26ee-4fc2-8b0c-f78331685cc1.Date
+
+relationship AutoDetected_6ad51657-6572-4cb0-9804-46cdcd2eed38
+	fromColumn: Fact_Sales.CLIENT
+	toColumn: Dim_Client.CLIENT
+
+relationship fc1114cc-89f5-f303-41e5-3c16016d977a
+	fromColumn: Fact_Sales.CODE
+	toColumn: Dim_Product.CODE
+

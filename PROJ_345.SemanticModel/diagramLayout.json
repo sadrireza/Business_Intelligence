@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 912.31702037007085,
+            "y": 324.15851018503548
+          },
+          "nodeIndex": "Dim_Client",
+          "nodeLineageTag": "aa95a435-d539-4df0-b0ee-bec38479dd8b",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 118.50758614140796,
+            "y": 258.8549699857117
+          },
+          "nodeIndex": "Dim_Product",
+          "nodeLineageTag": "d0c9f51a-11c1-46bb-868f-038bee9716de",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 522.45024341707972,
+            "y": 238.595273431368
+          },
+          "nodeIndex": "Fact_Sales",
+          "nodeLineageTag": "2cc91b42-41bf-4662-a883-cc9d5b0c2284",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 525.48229900338151,
+            "y": 582.09105260549654
+          },
+          "nodeIndex": "_Key Measures",
+          "nodeLineageTag": "4d603826-91a6-43a4-b8c7-7a0745b87094",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 63.287087723234038,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

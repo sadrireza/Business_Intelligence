@@ -1,0 +1,101 @@
+table Fact_Sales
+	lineageTag: 2cc91b42-41bf-4662-a883-cc9d5b0c2284
+
+	column CLIENT
+		dataType: string
+		lineageTag: 9644da0e-979a-478f-a4a4-d0a848bc01d7
+		summarizeBy: none
+		sourceColumn: CLIENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODE
+		dataType: int64
+		formatString: 0
+		lineageTag: 5119b139-5a7a-45f3-a883-bad14a4955b3
+		summarizeBy: none
+		sourceColumn: CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTITY
+		dataType: int64
+		formatString: 0
+		lineageTag: feac2435-360b-4537-92dd-be2cf7d1bde1
+		summarizeBy: sum
+		sourceColumn: QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column TARGET
+		dataType: double
+		lineageTag: 757c6ecf-e78f-40b7-9aa3-7ddc3230dc30
+		summarizeBy: sum
+		sourceColumn: TARGET
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SALES
+		dataType: int64
+		formatString: 0
+		lineageTag: 68cce0cd-1f38-4595-b925-857c1eda2f9b
+		summarizeBy: sum
+		sourceColumn: SALES
+
+		annotation SummarizationSetBy = Automatic
+
+	column COST
+		dataType: double
+		lineageTag: df9f7294-22a7-4dcc-81cf-a8065e32fe1c
+		summarizeBy: sum
+		sourceColumn: COST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cdcafb81-d9a8-4a1a-b7d3-8d428bccf3f5
+		summarizeBy: none
+		sourceColumn: DATE
+
+		variation Variation
+			isDefault
+			relationship: 293f714f-2196-4485-9070-1c6ebc12651f
+			defaultHierarchy: LocalDateTable_202da3b3-26ee-4fc2-8b0c-f78331685cc1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MARGIN_ADJUSTMENT
+		dataType: double
+		lineageTag: a2707c51-0d3d-488a-aac0-f11f0c2594b7
+		summarizeBy: sum
+		sourceColumn: MARGIN_ADJUSTMENT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Sales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\APPLICATION GERMANY\PROJECTS\EXCEL_FILES\PROJ1\DB.xlsx"), null, true),
+				    DB_Sheet = Source{[Item="DB",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DB_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CLIENT", type text}, {"CODE", Int64.Type}, {"PRODUCT", type text}, {"FRANCHISE", type text}, {"QUANTITY", Int64.Type}, {"TARGET", type number}, {"SALES", Int64.Type}, {"COST", type number}, {"DATE", type date}, {"PRODUCTION_STATE", type text}, {"CODE_IN_STOCK", type text}, {"CODE_TAX_EXEMPT", type text}, {"MARGIN_ADJUSTMENT", type number}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"PRODUCT", "FRANCHISE", "PRODUCTION_STATE", "CODE_IN_STOCK", "CODE_TAX_EXEMPT"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each ([CLIENT] <> null))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,52 @@
+table '_Key Measures'
+	lineageTag: 4d603826-91a6-43a4-b8c7-7a0745b87094
+
+	measure 'TOTAL SALES' = SUM(Fact_Sales[SALES])
+		formatString: 0
+		lineageTag: 5286e110-107c-460b-ac24-cc07a5fe67a8
+
+	measure 'TOTAL COST' = SUM(Fact_Sales[COST])
+		lineageTag: 36ed7549-5d02-4f5b-af78-298d32122792
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL TARGET' = SUM(Fact_Sales[TARGET])
+		formatString: #,0
+		lineageTag: 1637c45b-a5a2-4401-8b19-95af1573e023
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'GROSS PROFIT' = [TOTAL SALES] - [TOTAL COST]
+		lineageTag: 77be1242-2793-4cd1-bcae-02b8ade5ebc4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GROSS MARGIN%' = DIVIDE([GROSS PROFIT],[TOTAL SALES],0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7159abbe-4732-44b5-8900-90a0f67ff57c
+
+	measure 'VARIANCE vs TARGET' = [TOTAL SALES]-[TOTAL TARGET]
+		lineageTag: d9be6a62-3f0f-4bb3-b4ad-92865aa0f84b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SALES LY' = CALCULATE([TOTAL SALES],SAMEPERIODLASTYEAR(Fact_Sales[DATE]))
+		formatString: 0
+		lineageTag: 7f853350-5092-4ed2-8f1e-755f04c8adaf
+
+	measure 'YOY SALES GR%' = DIVIDE([TOTAL SALES]-[SALES LY],[SALES LY],0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fdefd8ee-b7d9-4824-940b-3ab5ed7d5eec
+
+	partition '_Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
